@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-titulo">
+            <span class="bitcoin-icon">₿</span>
+            <h1>Bitcoin Dashboard</h1>
+        </div>
+        <span id="ultima-atualizacao" class="ultima-atualizacao">--</span>
+    </header>
+
+    <main>
+
+        <!-- Etapa 4: Cards de métricas -->
+        <section class="cards">
+            <div class="card">
+                <span class="card-label">Preço em Dólar</span>
+                <span class="card-valor" id="preco-usd">--</span>
+            </div>
+            <div class="card">
+                <span class="card-label">Preço em Real</span>
+                <span class="card-valor" id="preco-brl">--</span>
+            </div>
+            <div class="card">
+                <span class="card-label">Variação 24h</span>
+                <span class="card-valor" id="variacao-24h">--</span>
+            </div>
+        </section>
+
+        <!-- Etapa 7: Seletor de período -->
+        <section class="seletor">
+            <div class="botoes-periodo">
+                <button class="btn-periodo ativo" data-days="7">7D</button>
+                <button class="btn-periodo" data-days="30">30D</button>
+                <button class="btn-periodo" data-days="90">90D</button>
+                <button class="btn-periodo" data-days="365">1A</button>
+                <button class="btn-periodo" data-days="max">Máx</button>
+            </div>
+            <div class="seletor-datas">
+                <input type="date" id="data-inicio">
+                <span class="separador">até</span>
+                <input type="date" id="data-fim">
+                <button id="btn-aplicar">Aplicar</button>
+            </div>
+        </section>
+
+        <!-- Etapa 5: Gráfico principal (controlado pelo seletor) -->
+        <section class="secao-grafico">
+            <h2>Histórico de Preços</h2>
+            <div class="grafico-wrapper">
+                <div class="loading" id="loading-periodo">Carregando dados...</div>
+                <canvas id="grafico-periodo"></canvas>
+            </div>
+        </section>
+
+        <!-- Etapa 6: Gráfico anual fixo -->
+        <section class="secao-grafico">
+            <h2>Variação Anual</h2>
+            <div class="grafico-wrapper">
+                <div class="loading" id="loading-anual">Carregando dados...</div>
+                <canvas id="grafico-anual"></canvas>
+            </div>
+        </section>
+
+        <!-- Etapa 8: Tabela de dados históricos -->
+        <section class="secao-tabela">
+            <h2>Dados Históricos</h2>
+            <div class="tabela-scroll">
+                <table id="tabela-historico">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Preço (USD)</th>
+                            <th>Variação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo">
+                        <tr><td colspan="3" class="tabela-loading">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chart.js via CDN (biblioteca de gráficos) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

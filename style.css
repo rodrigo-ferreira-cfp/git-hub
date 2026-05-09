@@ -1,0 +1,316 @@
+:root {
+    --fundo:         #0d0d0d;
+    --card:          #1a1a1a;
+    --borda:         #2a2a2a;
+    --texto:         #f5f5f5;
+    --texto-fraco:   #777;
+    --bitcoin:       #F7931A;
+    --bitcoin-hover: #d97b0f;
+    --positivo:      #22c55e;
+    --negativo:      #ef4444;
+    --raio:          12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 48px;
+}
+
+/* ── Header ── */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.header-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bitcoin-icon {
+    font-size: 2rem;
+    color: var(--bitcoin);
+    line-height: 1;
+}
+
+h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.ultima-atualizacao {
+    font-size: 0.8rem;
+    color: var(--texto-fraco);
+}
+
+/* ── Layout principal ── */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ── Cards ── */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-label {
+    font-size: 0.78rem;
+    color: var(--texto-fraco);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.card-valor {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.card-valor.positivo { color: var(--positivo); }
+.card-valor.negativo { color: var(--negativo); }
+
+/* ── Seletor de período ── */
+
+.seletor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 18px 24px;
+}
+
+.botoes-periodo {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-periodo {
+    background: transparent;
+    border: 1px solid var(--borda);
+    color: var(--texto-fraco);
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.btn-periodo:hover {
+    border-color: var(--bitcoin);
+    color: var(--bitcoin);
+}
+
+.btn-periodo.ativo {
+    background: var(--bitcoin);
+    border-color: var(--bitcoin);
+    color: #000;
+}
+
+.seletor-datas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.separador {
+    font-size: 0.85rem;
+    color: var(--texto-fraco);
+}
+
+input[type="date"] {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color-scheme: dark;
+    transition: border-color 0.15s;
+}
+
+input[type="date"]:focus {
+    outline: none;
+    border-color: var(--bitcoin);
+}
+
+#btn-aplicar {
+    background: var(--bitcoin);
+    border: none;
+    color: #000;
+    padding: 7px 20px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#btn-aplicar:hover {
+    background: var(--bitcoin-hover);
+}
+
+/* ── Seções de gráfico ── */
+
+.secao-grafico,
+.secao-tabela {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+}
+
+.secao-grafico h2,
+.secao-tabela h2 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--texto-fraco);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+}
+
+.grafico-wrapper {
+    position: relative;
+    height: 300px;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--texto-fraco);
+    font-size: 0.9rem;
+}
+
+canvas {
+    display: none;
+}
+
+/* ── Tabela ── */
+
+.tabela-scroll {
+    max-height: 320px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borda) transparent;
+}
+
+.tabela-scroll::-webkit-scrollbar       { width: 4px; }
+.tabela-scroll::-webkit-scrollbar-thumb { background: var(--borda); border-radius: 4px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--texto-fraco);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    background: var(--card);
+}
+
+tbody td {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+tbody tr:hover td {
+    background: rgba(247, 147, 26, 0.05);
+}
+
+.positivo { color: var(--positivo); }
+.negativo { color: var(--negativo); }
+
+.tabela-loading {
+    text-align: center;
+    color: var(--texto-fraco);
+    padding: 28px !important;
+}
+
+/* ── Responsivo (celular) ── */
+
+@media (max-width: 768px) {
+    header {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    main {
+        padding: 20px 16px;
+        gap: 16px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card-valor {
+        font-size: 1.5rem;
+    }
+
+    .seletor {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .seletor-datas {
+        margin-left: 0;
+    }
+
+    .grafico-wrapper {
+        height: 220px;
+    }
+}
